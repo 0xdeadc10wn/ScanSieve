@@ -46,4 +46,9 @@ except (ET.ParseError,OSError,UnicodeDecodeError)as e:
 #something like root.find('finished/runstats'). If this exist then nmap output is complete+it's a nmap generated output
 if root.tag == "nmaprun" and root.attrib.get("scanner") == "nmap":
     if root.find('runstats/finished') is not None:
-        print(f"[+] Verified ")
+        print(f"[+] Verified ") 
+    else:
+        print("[-] Nmap XML detected, but completion record is missing")
+else:
+    print("[-] XML is not nmap generated")
+
